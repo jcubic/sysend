@@ -243,6 +243,19 @@ To allow domain to listen to sysend communication you need to specify channel in
 `sysend.channel()` function (origin is combination of protocol domain and optional port).
 
 
+## Browser tests
+
+Install the development dependencies and Chromium, then run the tests:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The tests open two tabs on a local Playwright route and exercise both
+BroadcastChannel and the localStorage fallback. No web server is required.
+
 ## Demos
 
 * [Simple demo using iframes](https://jcubic.pl/sysend-demo/).

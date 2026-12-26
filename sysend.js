@@ -29,7 +29,6 @@
     var callbacks = {};
     var has_primary;
     var iframes = [];
-    var index = 0;
     var proxy_mode = false;
     var channel;
     var primary = true;
@@ -668,8 +667,8 @@
             }
         }
         window.addEventListener('storage', function(e) {
-            // prevent event to be executed on remove in IE
-            if (e.key && e.key.match(re) && index++ % 2 === 0) {
+            // Consecutive writes can arrive before the first removal.
+            if (e.key && e.key.match(re) && e.newValue !== null) {
                 var key = e.key.replace(re, '');
                 log('__key__', e.key + ' ==> ' + key, {
                     callbacks: callbacks[key],
@@ -723,7 +722,7 @@
             if (hasOwnProperty.call(sa_handle, 'BroadcastChannel')) {
                 channel = new sa_handle.BroadcastChannel(uniq_prefix);
             }
-        } else {
+        } else if (is_function(window.BroadcastChannel)) {
             channel = new window.BroadcastChannel(uniq_prefix);
         }
         if (!channel) {
